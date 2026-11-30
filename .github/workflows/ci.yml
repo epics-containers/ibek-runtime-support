@@ -43,6 +43,18 @@ jobs:
           print("\n".join(f"ok: {p}" for p in paths))
           PY
 
+      - name: Generate each pattern's test IOC instances
+        # tests/*.yaml are IOC instances that only ever reach ibek, never an IOC
+        run: |
+          shopt -s nullglob
+          for ioc in */tests/*.yaml; do
+            out=$(mktemp -d)
+            uv run --no-project --with 'ibek>=4.8.0' \
+              ibek runtime generate "$ioc" */*.ibek.support.yaml -o "$out" --no-pvi
+            echo "ok: $ioc"
+            cat "$out/ioc.subst"
+          done
+
   release:
     needs: check
     if: github.ref_type == 'tag'

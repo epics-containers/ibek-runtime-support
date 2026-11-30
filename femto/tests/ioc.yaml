@@ -1,0 +1,76 @@
+# Checked by CI (.github/workflows/ci.yml), which generates its startup
+# script and substitution file. Never started as an IOC.
+#
+# The first entities set only their output and input links, with DTYP
+# "Soft Channel", as most Linux builder IOCs that use femto do, and leave
+# out the card and signal numbers that only the default Hy8001 links use.
+# The last sets the card and signal numbers of its Hy8001 links, which are
+# strings so that they can be left out.
+ioc_name: test-femto-01
+description: femto amplifiers with soft channel links
+
+entities:
+  - type: femto.femto300
+    name: D9.CA1_gain
+    P: BL05I-DI-PHDGN-08
+    Q: ":DET"
+    INITGAIN: 0
+    DTYP: Soft Channel
+    OUTGB0: BL05I-DI-ERIO-05:MOD5:CHANNEL1:OUTPUT PP
+    OUTGB1: BL05I-DI-ERIO-05:MOD5:CHANNEL2:OUTPUT PP
+    OUTGB2: BL05I-DI-ERIO-05:MOD5:CHANNEL3:OUTPUT PP
+    OUTGB3: BL05I-DI-ERIO-05:MOD5:CHANNEL4:OUTPUT PP
+
+  - type: femto.femto200
+    name: D1.CA1_gain
+    P: TEST-DI-PHDGN-01
+    Q: ":DET"
+    INITGAIN: 0
+    DTYP: Soft Channel
+    OUTGB0: TEST-DI-RIO-01:CH1:OUTPUT PP
+    OUTGB1: TEST-DI-RIO-01:CH2:OUTPUT PP
+    OUTGB2: TEST-DI-RIO-01:CH3:OUTPUT PP
+    OUTHIS: TEST-DI-RIO-01:CH4:OUTPUT PP
+
+  - type: femto.femto_acdc200
+    P: TEST-DI-PHDGN-01
+    Q: ":DET"
+    DTYP: Soft Channel
+    OUTAC: TEST-DI-RIO-01:CH5:OUTPUT PP
+
+  - type: femto.femto100
+    name: D2.CA1_gain
+    P: TEST-DI-PHDGN-02
+    Q: ":DET"
+    INITGAIN: 0
+    DTYP: Soft Channel
+    OUTGB0: TEST-DI-RIO-02:CH1:OUTPUT PP
+    OUTGB1: TEST-DI-RIO-02:CH2:OUTPUT PP
+    OUTGB2: TEST-DI-RIO-02:CH3:OUTPUT PP
+    OUTHIS: TEST-DI-RIO-02:CH4:OUTPUT PP
+
+  - type: femto.femto_acdc100
+    P: TEST-DI-PHDGN-02
+    Q: ":DET"
+    DTYP: Soft Channel
+    OUTAC: TEST-DI-RIO-02:CH5:OUTPUT PP
+
+  - type: femto.femto_overload
+    P: TEST-DI-PHDGN-02
+    Q: ":DET"
+    DTYP: Soft Channel
+    INPOL: TEST-DI-RIO-02:CH6:INPUT CP
+
+  - type: femto.femto300
+    name: D3.CA1_gain
+    P: TEST-DI-PHDGN-03
+    Q: ":DET"
+    INITGAIN: 0
+    CGB0: "70"
+    SGB0: "32"
+    CGB1: "70"
+    SGB1: "33"
+    CGB2: "70"
+    SGB2: "34"
+    CGB3: "70"
+    SGB3: "35"

@@ -24,7 +24,11 @@
 #
 # The entity models and their parameters are those of femto in
 # ibek-support-dls, which follow the classes of the release's etc/builder.py,
-# so existing ioc.yaml files validate unchanged.
+# so existing ioc.yaml files validate unchanged. The exception is the card
+# and signal numbers of the Hy8001 links (CGB*, SGB*, CHIS, SHIS, CAC, SAC,
+# COL, SOL): the templates use them only in the default values of the OUT*
+# and INPOL links, with an empty default, so here they are optional strings
+# that default to empty. An int parameter cannot be empty.
 #
 # Not in this pattern:
 # - FemtoCurrent: an aSub on the femto library; no IOC uses it.
@@ -62,13 +66,15 @@ entity_models:
           Input link for Overload bit, e.g. <RIOPV> PP
         default: "#C$(COL=) S$(SOL=) @"
       COL:
-        type: int
+        type: str
         description: |-
           Card for Overload bit, e.g. 70
+        default: ""
       SOL:
-        type: int
+        type: str
         description: |-
           Signal for Overload bit, e.g. 36
+        default: ""
 
     databases:
       - file: femto_overload.template
@@ -213,52 +219,60 @@ entity_models:
           Output link for gain bit 0, e.g. <RIOPV> PP
         default: "#C$(CGB0=) S$(SGB0=) @"
       CGB0:
-        type: int
+        type: str
         description: |-
           Card for gain bit 0, e.g. 70
+        default: ""
       SGB0:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 0, e.g. 32
+        default: ""
       OUTGB1:
         type: str
         description: |-
           Output link for gain bit 1, e.g. <RIOPV> PP
         default: "#C$(CGB1=) S$(SGB1=) @"
       CGB1:
-        type: int
+        type: str
         description: |-
           Card for gain bit 1, e.g. 70
+        default: ""
       SGB1:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 1, e.g. 33
+        default: ""
       OUTGB2:
         type: str
         description: |-
           Output link for gain bit 2, e.g. <RIOPV> PP
         default: "#C$(CGB2=) S$(SGB2=) @"
       CGB2:
-        type: int
+        type: str
         description: |-
           Card for gain bit 2, e.g. 70
+        default: ""
       SGB2:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 2, e.g. 34
+        default: ""
       OUTGB3:
         type: str
         description: |-
           Output link for gain bit 3, e.g. <RIOPV> PP
         default: "#C$(CGB3=) S$(SGB3=) @"
       CGB3:
-        type: int
+        type: str
         description: |-
           Card for gain bit 3, e.g. 70
+        default: ""
       SGB3:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 3, e.g. 35
+        default: ""
       name:
         type: id
         description: |-
@@ -406,13 +420,15 @@ entity_models:
           Output link for AC/DC coupling bit, e.g. <RIOPV> PP
         default: "#C$(CAC=) S$(SAC=) @"
       CAC:
-        type: int
+        type: str
         description: |-
           Card for AC/DC coupling bit, e.g. 70
+        default: ""
       SAC:
-        type: int
+        type: str
         description: |-
           Signal for AC/DC coupling bit, e.g. 35
+        default: ""
 
     databases:
       - file: femto_acdc200.template
@@ -495,60 +511,60 @@ entity_models:
           Output link for gain bit 0, e.g. <RIOPV> PP
         default: "#C$(CGB0=) S$(SGB0=) @"
       CGB0:
-        type: int
+        type: str
         description: |-
           Card for gain bit 0, e.g. 70
-        default: 0
+        default: ""
       SGB0:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 0, e.g. 32
-        default: 0
+        default: ""
       OUTGB1:
         type: str
         description: |-
           Output link for gain bit 1, e.g. <RIOPV> PP
         default: "#C$(CGB1=) S$(SGB1=) @"
       CGB1:
-        type: int
+        type: str
         description: |-
           Card for gain bit 1, e.g. 70
-        default: 0
+        default: ""
       SGB1:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 1, e.g. 33
-        default: 0
+        default: ""
       OUTGB2:
         type: str
         description: |-
           Output link for gain bit 2, e.g. <RIOPV> PP
         default: "#C$(CGB2=) S$(SGB2=) @"
       CGB2:
-        type: int
+        type: str
         description: |-
           Card for gain bit 2, e.g. 70
-        default: 0
+        default: ""
       SGB2:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 2, e.g. 34
-        default: 0
+        default: ""
       OUTHIS:
         type: str
         description: |-
           Output link for High speed/Low noise bit, e.g. <RIOPV> PP
         default: "#C$(CHIS=) S$(SHIS=) @"
       CHIS:
-        type: int
+        type: str
         description: |-
           Card for High speed/Low noise bit, e.g. 70
-        default: 0
+        default: ""
       SHIS:
-        type: int
+        type: str
         description: |-
           Signal for High speed/Low noise bit, e.g. 36
-        default: 0
+        default: ""
       name:
         type: id
         description: |-
@@ -589,13 +605,15 @@ entity_models:
           Output link for AC/DC coupling bit, e.g. <RIOPV> PP
         default: "#C$(CAC=) S$(SAC=) @"
       CAC:
-        type: int
+        type: str
         description: |-
           Card for AC/DC coupling bit, e.g. 70
+        default: ""
       SAC:
-        type: int
+        type: str
         description: |-
           Signal for AC/DC coupling bit, e.g. 35
+        default: ""
 
     databases:
       - file: femto_acdc100.template
@@ -629,52 +647,60 @@ entity_models:
           Output link for gain bit 0, e.g. <RIOPV> PP
         default: "#C$(CGB0=) S$(SGB0=) @"
       CGB0:
-        type: int
+        type: str
         description: |-
           Card for gain bit 0, e.g. 70
+        default: ""
       SGB0:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 0, e.g. 32
+        default: ""
       OUTGB1:
         type: str
         description: |-
           Output link for gain bit 1, e.g. <RIOPV> PP
         default: "#C$(CGB1=) S$(SGB1=) @"
       CGB1:
-        type: int
+        type: str
         description: |-
           Card for gain bit 1, e.g. 70
+        default: ""
       SGB1:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 1, e.g. 33
+        default: ""
       OUTGB2:
         type: str
         description: |-
           Output link for gain bit 2, e.g. <RIOPV> PP
         default: "#C$(CGB2=) S$(SGB2=) @"
       CGB2:
-        type: int
+        type: str
         description: |-
           Card for gain bit 2, e.g. 70
+        default: ""
       SGB2:
-        type: int
+        type: str
         description: |-
           Signal for gain bit 2, e.g. 34
+        default: ""
       OUTHIS:
         type: str
         description: |-
           Output link for High speed/Low noise bit, e.g. <RIOPV> PP
         default: "#C$(CHIS=) S$(SHIS=) @"
       CHIS:
-        type: int
+        type: str
         description: |-
           Card for High speed/Low noise bit, e.g. 70
+        default: ""
       SHIS:
-        type: int
+        type: str
         description: |-
           Signal for High speed/Low noise bit, e.g. 36
+        default: ""
       name:
         type: id
         description: |-
