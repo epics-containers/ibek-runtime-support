@@ -30,15 +30,24 @@ The gain, high-speed, AC/DC and overload bits (`bo` records, and the `bi` of
 `femto_overload`) take `DTYP` from the `DTYP` parameter, which defaults to `Hy8001`
 as in the release: device support for a Hytec VME digital I/O card, which no Linux
 generic IOC builds. A Linux IOC sets `DTYP` to `Soft Channel` and points the
-`OUT*`/`INPOL` links at the PVs of its remote I/O, as every Linux builder IOC that
-uses femto does. The default stays so that the templates match the release; an IOC
+`OUT*`/`INPOL` links at the PVs of its remote I/O, as most Linux builder IOCs that
+use femto do. The default stays so that the templates match the release; an IOC
 that drives a Hy8001 card needs a generic IOC image that builds its device support.
+
+The card and signal numbers of the Hy8001 links (`CGB0`..`CGB3`, `SGB0`..`SGB3`,
+`CHIS`, `SHIS`, `CAC`, `SAC`, `COL`, `SOL`) appear only in the default values of the
+`OUT*`/`INPOL` links, as in `$(OUTGB0=#C$(CGB0=) S$(SGB0=) @)`. So, as in the
+templates and `builder.py`, they are optional and default to empty, and an entity
+that sets its own links leaves them out. They are strings, because an `int`
+parameter cannot be empty: quote them where they are set (`CGB0: "70"`).
 
 ## Entity models
 
 The models and their parameters are those of `femto` in ibek-support-dls, which
 follow the classes of the release's `etc/builder.py`, so existing `ioc.yaml` files
-validate unchanged.
+validate unchanged. The exception is the card and signal numbers of the Hy8001 links:
+here they are optional strings (see [DTYP and Hy8001](#dtyp-and-hy8001)), so an
+`ioc.yaml` that sets one as an integer must quote it.
 
 | Entity model | Template |
 |---|---|
@@ -89,6 +98,12 @@ Comments in the template trace each record to the C.
 
 Provenance is also in the header of [`femto.ibek.support.yaml`](femto.ibek.support.yaml),
 which is vendored with the pattern.
+
+## Tests
+
+[`tests/ioc.yaml`](tests/ioc.yaml) is an IOC instance that CI generates (startup
+script and substitution file) against every pattern in the library. It is never
+started. It is not vendored.
 
 ## Files
 
