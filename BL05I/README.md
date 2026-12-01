@@ -35,7 +35,7 @@ templates, which are translated:
 | `BL05I_changeHexapodMirror.template` | translated from `db/BL05I_changeHexapodMirror.template` |
 | `BL05I_changeHexapodMirror_withReference.template` | translated from `db/BL05I_changeHexapodMirror_withReference.template` |
 | `BL05I_waterChiller.template` and every other `*.template` | pristine, byte-identical to the release |
-| `BL05I_waterChiller_settings.req` | the PVs of the chiller template's autosave tags |
+| `BL05I_waterChiller_settings.req`, `BL05I_Helium_recovery_positions.req`, `BL05JpvRamp_positions.req`, `BL05I_Feedback_AutoPV_settings.req` | the PVs of each template's `# % autosave` tags |
 | `*.pvi.device.yaml` | PVI screens for the hexapod mirror and chiller models, maintained by hand |
 
 **Why translated.** In the release, the hexapod mirror records talk to the GeoBrick

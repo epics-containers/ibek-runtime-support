@@ -60,5 +60,9 @@ pattern.
 ## Files
 
 [`ibek.manifest.yaml`](ibek.manifest.yaml) vendors the support YAML and the
-`*.template` and `*.pvi.device.yaml` files into an IOC instance's `config/`. This
-README stays in the library.
+`*.template`, `*.req` and `*.pvi.device.yaml` files into an IOC instance's `config/`.
+This README stays in the library.
+
+`generic-scan_{positions,settings}.req` and `generic-2d-scan_{positions,settings}.req`
+hold the PVs of the scan templates' `# % autosave` tags: the scan records'
+positioner, detector and trigger set-up and the menu strings.

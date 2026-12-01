@@ -14,9 +14,12 @@ in the header of [`BLfeedback.ibek.support.yaml`](BLfeedback.ibek.support.yaml).
 |---|---|
 | `BLfeedback.feedback` | `feedback.template` |
 
+`feedback_settings.req` holds the PVs of the template's `# % autosave` tags: the
+`epid` record's gains, drive limits and input, and the loop's mode switches.
+
 Not included: `beamPositionCalc` and `characterise` are asyn port drivers compiled
 into the module's library; the other templates have no user being converted yet.
 
-[`ibek.manifest.yaml`](ibek.manifest.yaml) vendors the support YAML, the template and
-the PVI device YAML into an IOC instance's `config/`. This README stays in the
+[`ibek.manifest.yaml`](ibek.manifest.yaml) vendors the support YAML, the template,
+the request file and the PVI device YAML into an IOC instance's `config/`. This README stays in the
 library.

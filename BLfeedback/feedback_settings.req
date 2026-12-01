@@ -1,0 +1,14 @@
+$(P)$(PID)
+$(P)$(PID).DRVH
+$(P)$(PID).DRVL
+$(P)$(PID).FBON
+$(P)$(PID).INP
+$(P)$(PID).KD
+$(P)$(PID).KI
+$(P)$(PID).KP
+$(P)$(PID).OUTL
+$(P)$(PID).SCAN
+$(P)$(PID):AUTO
+$(P)$(PID):AUTOCALC.INPB
+$(P)$(PID):AUTOCALC.INPC
+$(P)$(PID):LIMITS.DISA

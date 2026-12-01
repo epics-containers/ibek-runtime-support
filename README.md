@@ -31,7 +31,7 @@ references:
 |---|---|---|
 | `*.ibek.support.yaml` | `ibek` support module: declares the `entity_models`, their parameters, and which DB/template files to instantiate | **yes** |
 | `*.template` / `*.db` | EPICS database/template instantiated by the entity | optional |
-| `*.req` | autosave request file(s) | optional |
+| `*.req` | autosave request file(s), named `<template stem>_positions.req` (restored at pass 0) or `<template stem>_settings.req` (pass 0 and 1) | optional |
 | `*.pvi.device.yaml` | PVI device descriptor (UI/PV generation) | optional |
 | anything else the support yaml references | … | optional |
 
