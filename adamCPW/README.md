@@ -15,7 +15,7 @@ can load it. Provenance is in the header of
 |---|---|
 | `adamCPW.adamCPWplus` | `adamCPWplus.template` |
 
-`adamCPWplus_settings.req` holds the PVs of the template's `# % autosave` tags:
+`adamCPWplus_settings.req` holds the PVs of the template's `#% autosave` tags:
 `DISABLE`, the offset weight and the readbacks' alarm limits, display limits and
 deadbands.
 

@@ -64,5 +64,6 @@ pattern.
 This README stays in the library.
 
 `generic-scan_{positions,settings}.req` and `generic-2d-scan_{positions,settings}.req`
-hold the PVs of the scan templates' `# % autosave` tags: the scan records'
-positioner, detector and trigger set-up and the menu strings.
+hold the PVs of the scan templates' `#% autosave` tags: the positioner, detector and
+trigger menu strings (`MENUP`, `MENUD` and `MENUT` `.STRn`, as positions) and the
+scan file name `FILE` (as settings).
