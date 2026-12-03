@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://github.com/epics-containers/ibek/releases/download/4.10.0/ibek.support.schema.json
 
-# Imported from DLS production support module: BL05I 2-95
-# Source: controls/support/BL05I (DLS GitLab), tag 2-95, BL05IApp/Db
-# (built copies in /dls_sw/prod/R3.14.12.7/support/BL05I/2-95/db).
+# Imported from DLS production support module: BL05I 2-96
+# Source: controls/support/BL05I (DLS GitLab), tag 2-96, BL05IApp/Db
+# (built copies in /dls_sw/prod/R3.14.12.7/support/BL05I/2-96/db).
 #
 # Files and how each was obtained:
 # - Pristine copies of the release's templates: every *.template here except

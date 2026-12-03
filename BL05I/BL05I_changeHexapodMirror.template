@@ -1,6 +1,6 @@
-# Translated from BL05I 2-95 db/BL05I_changeHexapodMirror.template
-# (/dls_sw/prod/R3.14.12.7/support/BL05I/2-95, DLS GitLab controls/support/BL05I
-# tag 2-95). Generic pmac variable access instead of a beamline protocol file,
+# Translated from BL05I 2-96 db/BL05I_changeHexapodMirror.template
+# (/dls_sw/prod/R3.14.12.7/support/BL05I/2-96, DLS GitLab controls/support/BL05I
+# tag 2-96). Generic pmac variable access instead of a beamline protocol file,
 # decision 2026-11-27.
 #
 # Only the transport changed. Each record that talked to the GeoBrick through

@@ -2,7 +2,7 @@
 
 Runtime pattern imported from the DLS support module `BL05I` (the I05 beamline's
 support module, which also carries the templates of the J branch, BL05J), release
-`2-95` (GitLab `controls/support/BL05I`).
+`2-96` (GitLab `controls/support/BL05I`).
 
 Most of its templates use only soft records: `ai`, `ao`, `bi`, `bo`, `calc`, `calcout`,
 `dfanout`, `fanout`, `longout`, `mbbi`, `mbbiDirect`, `mbbo`, `seq`, `stringin`,
