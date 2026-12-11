@@ -456,7 +456,7 @@ entity_models:
           account the density of the liquid phase (1 kg = 8.0 L for Helium)
         default: 8.0
       AVG_PERIOD:
-        type: float
+        type: int
         description: |-
           The averaging period, in seconds, used to calculate each gas
           recovery data point
